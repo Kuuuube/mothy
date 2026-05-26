@@ -340,7 +340,8 @@ fn title_case_ascii_mut(input_str: &mut str) {
         }
 
         const SINGLE_QUOTE: u8 = 0x27;
-        let current_whitespace = (byte.is_ascii_whitespace() || byte.is_ascii_punctuation()) && *byte != SINGLE_QUOTE;
+        let current_whitespace =
+            (byte.is_ascii_whitespace() || byte.is_ascii_punctuation()) && *byte != SINGLE_QUOTE;
         if last_whitespace && !current_whitespace {
             *byte = byte.to_ascii_uppercase();
         } else {

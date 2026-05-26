@@ -84,7 +84,9 @@ async fn assemble_moth_embed_fields(
     .join(" -> ");
     fields.push(("Classification".to_string(), moth_rank_flow, false));
 
-    if let Some(distribution) = &moth.distribution && let Some(threat_status) = &distribution.threat_status {
+    if let Some(distribution) = &moth.distribution
+        && let Some(threat_status) = &distribution.threat_status
+    {
         let mut threat_status_formatted = match &distribution.reference {
             Some(reference) => format!("[{}]({})", threat_status, reference),
             None => threat_status.to_string(),

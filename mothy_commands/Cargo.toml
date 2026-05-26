@@ -16,3 +16,4 @@ to-arraystring.workspace = true
 regex.workspace = true
 moth_filter.workspace = true
 tokio.workspace = true
+lazy_static = "1.5.0"
