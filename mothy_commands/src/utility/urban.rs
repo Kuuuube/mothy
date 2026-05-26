@@ -2,7 +2,6 @@ use crate::{Context, Error};
 
 use mothy_core::structs::CommandData;
 use poise::serenity_prelude as serenity;
-use to_arraystring::ToArrayString;
 
 use reqwest::Client as ReqwestClient;
 use serde::Deserialize;
@@ -18,8 +17,6 @@ struct Definition {
     definition: String,
     example: String,
     word: String,
-    thumbs_up: u32,
-    thumbs_down: u32,
     permalink: String,
 }
 
@@ -54,10 +51,8 @@ pub async fn urban(
         .await?;
         return Ok(());
     }
-    let choice = &response.list[0];
 
-    let thumbs_up = choice.thumbs_up.to_arraystring();
-    let thumbs_down = choice.thumbs_down.to_arraystring();
+    let choice = &response.list[0];
 
     let embed = serenity::CreateEmbed::new()
         .title(&choice.word)
@@ -66,9 +61,7 @@ pub async fn urban(
             "**Definition:**\n{}\n\n **Example:**\n{}\n\n",
             inflate_links(command_data, &choice.definition),
             inflate_links(command_data, &choice.example)
-        ))
-        .field("👍", thumbs_up.as_str(), true)
-        .field("👎", thumbs_down.as_str(), true);
+        ));
 
     ctx.send(poise::CreateReply::new().embed(embed)).await?;
 
