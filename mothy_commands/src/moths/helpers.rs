@@ -5,7 +5,7 @@ use moth_filter::{ButterflyBlacklist, SpeciesData};
 const BUTTERFLY_SUPERFAMILY: &str = "Papilionoidea";
 
 pub fn moth_query<'a>(
-    moth_data: &'a Vec<SpeciesData>,
+    moth_data: &'a [SpeciesData],
     query_data: &MothQuery,
 ) -> Result<Vec<&'a SpeciesData>, Error> {
     let mut moths_found: Vec<&SpeciesData> = moth_data
@@ -57,7 +57,7 @@ pub fn moth_query<'a>(
         })
         .collect();
 
-    if moths_found.len() == 0 {
+    if moths_found.is_empty() {
         return Err(Error::Custom("Search found 0 moths".into()));
     }
 
@@ -395,10 +395,10 @@ fn test_title_case() {
 }
 
 pub fn dequote(input_str: &str) -> String {
-    return input_str
+    input_str
         .trim_start_matches('\'')
         .trim_end_matches('\'')
         .trim_start_matches('\"')
         .trim_end_matches('\"')
-        .to_string();
+        .to_string()
 }

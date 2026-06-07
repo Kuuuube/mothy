@@ -193,7 +193,7 @@ pub async fn moth_search(
 
     // wide search
     let Ok(moths_found) = moth_query(
-        &moth_data,
+        moth_data,
         &MothQuery {
             superfamily,
             family,
@@ -245,7 +245,7 @@ pub async fn moth_search_named(
     let moth_data = &data.moth_data.moth_data;
 
     let Ok(moths_found) = moth_query(
-        &moth_data,
+        moth_data,
         &MothQuery {
             superfamily: None,
             family: None,

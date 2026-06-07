@@ -1,5 +1,3 @@
-#![expect(clippy::cast_possible_truncation)]
-
 use crate::{Context, Error};
 use poise::serenity_prelude::{self as serenity, CreateAllowedMentions};
 

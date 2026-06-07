@@ -48,7 +48,7 @@ pub async fn try_get_inaturalist_data(
         .json::<INaturalistResponse>()
         .await?;
 
-    let mut response_iter = response.results.into_iter();
+    let response_iter = response.results.into_iter();
     for inaturalist_result in response_iter {
         if !inaturalist_result
             .matches

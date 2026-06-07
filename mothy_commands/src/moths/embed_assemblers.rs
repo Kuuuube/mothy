@@ -198,14 +198,14 @@ pub fn assemble_paginated_moth_search_embed_named<'a>(
             if let Some(common_names) = &species_data.common_names {
                 title_case(common_names.join(", "))
             } else {
-                return "None".to_string();
+                "None".to_string()
             }
         },
     )
 }
 
 fn assemble_paginated_search_embed<'a, F: Fn(&SpeciesData) -> String>(
-    moths: &Vec<&SpeciesData>,
+    moths: &[&SpeciesData],
     moth_count: usize,
     page_number: usize,
     pagecount: usize,
@@ -234,7 +234,7 @@ fn assemble_paginated_search_embed<'a, F: Fn(&SpeciesData) -> String>(
         .map(|x| {
             format!(
                 "[{}]({}{})",
-                display_name_assembler(&x),
+                display_name_assembler(x),
                 CATALOGUE_OF_LIFE_TAXON_URL,
                 x.catalogue_of_life_taxon_id
             )
