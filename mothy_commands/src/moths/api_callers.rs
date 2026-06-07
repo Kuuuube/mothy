@@ -5,10 +5,11 @@ use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
 struct INaturalistResponse {
-    results: Vec<INaturalistResponseRecord>,
+    results: Vec<INaturalistResponseResult>,
 }
 #[derive(Debug, Deserialize)]
-struct INaturalistResponseRecord {
+struct INaturalistResponseResult {
+    matches: Vec<String>, // the string slice inaturalist matched the result with
     record: INaturalistResponsePhoto,
 }
 #[derive(Debug, Deserialize)]
@@ -47,20 +48,29 @@ pub async fn try_get_inaturalist_data(
         .json::<INaturalistResponse>()
         .await?;
 
-    if let Some(first_result) = response.results.first() {
+    let mut response_iter = response.results.into_iter();
+    for inaturalist_result in response_iter {
+        if !inaturalist_result
+            .matches
+            .iter()
+            .any(|x| x.eq_ignore_ascii_case(species))
+        {
+            continue;
+        }
+
         return Ok(INaturalistData {
             inaturalist_url: format!(
                 "https://www.inaturalist.org/taxa/{}",
-                first_result.record.id
+                inaturalist_result.record.id
             )
             .to_string(),
-            photo_url: first_result
+            photo_url: inaturalist_result
                 .record
                 .default_photo
                 .as_ref()
                 .map(|x| x.medium_url.clone()),
-            wikipedia_url: first_result.record.wikipedia_url.clone(),
-            preferred_common_name: first_result.record.preferred_common_name.clone(),
+            wikipedia_url: inaturalist_result.record.wikipedia_url.clone(),
+            preferred_common_name: inaturalist_result.record.preferred_common_name.clone(),
         });
     }
     Err(Error::Custom(
