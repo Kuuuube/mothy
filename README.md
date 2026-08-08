@@ -73,7 +73,7 @@ This bot is created with [poise](https://github.com/serenity-rs/poise/) which is
     apt-get install libssl-dev pkg-config
     ```
 
-2. Copy `.end_template` to `.env` and input the following:
+2. Copy `.env_template` to `.env` and input the following:
 
     ```
     DATABASE_URL=postgres://postgres@localhost/postgres
