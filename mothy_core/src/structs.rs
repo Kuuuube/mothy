@@ -16,6 +16,14 @@ pub struct Data {
     pub config: MothyConfig,
     pub command_data: CommandData,
     pub moth_data: MothData,
+    pub tabletbot_snippets: Vec<Snippet>,
+}
+
+#[derive(Deserialize, Serialize, Clone)]
+pub struct Snippet {
+    pub id: String,
+    pub title: String,
+    pub content: String,
 }
 
 #[derive(Debug, Default)]
