@@ -53,7 +53,7 @@ async fn main() {
             config: mothy_core::structs::MothyConfig::new(),
             command_data: mothy_commands::init_data(),
             moth_data: moth_data::moth_data_init().unwrap_or_default(),
-            tabletbot_snippets: mothy_core::tabletbot_snippets::init(),
+            tabletbot_snippets: mothy_core::tabletbot_snippets::init().unwrap_or_default(),
         }))
         .await;
 

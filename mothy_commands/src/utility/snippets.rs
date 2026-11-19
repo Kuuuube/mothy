@@ -23,6 +23,7 @@ async fn autocomplete_snippet<'a>(
         .map(|x| format_output(x))
         .filter(|name| name.to_lowercase().contains(&partial.to_lowercase()))
         .map(AutocompleteChoice::from)
+        .take(25) // max of 25 autocomplete choices an be presented
         .collect();
 
     CreateAutocompleteResponse::new().set_choices(snippet_list)

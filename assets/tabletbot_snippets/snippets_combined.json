@@ -1,0 +1,182 @@
+[
+    {
+        "id": "winusb",
+        "title": "Supported Huion/Gaomon tablet is not detected",
+        "content": "Follow instructions from [WinUSBCleanup](https://github.com/X9VoiD/WinUSBCleanup/releases/tag/v1.0)"
+    },
+    {
+        "id": "lconfigurations",
+        "title": "Configuration override on Linux",
+        "content": "- Open `~/.local/share/OpenTabletDriver/Configurations/`.\n  Create it if it does not exist.\n- Move the specified config files into the `Configurations` folder."
+    },
+    {
+        "id": "usbpcap1",
+        "title": "USBPcap Part One",
+        "content": "- Close OTD\n- Install the OEM drivers (manufacturer's drivers) for your tablet\n- Download and install this tool: [USBPcap](https://desowin.org/usbpcap/thankyou.html?file=1.5.4.0/USBPcapSetup-1.5.4.0.exe)\n- Open `C:\\Program Files\\USBPcap` in file explorer (you can copy paste that path in the path bar)\n- Start USBPcapCMD.exe\n- A terminal window will appear, answer `n` at the first prompt and reboot your pc\n- Open `C:\\Program  Files\\USBPcap`\n- Start USBPcapCMD.exe\n- Screenshot the full contents of the terminal window (you may need to expand the window)"
+    },
+    {
+        "id": "sac",
+        "title": "Disable Smart App Control",
+        "content": "- Press the windows key and search `Smart App Control`\n- Set it to `Off`"
+    },
+    {
+        "id": "configurations",
+        "title": "Configuration override on Windows",
+        "content": "- Open the folder containing the OpenTabletDriver executable files (`OpenTabletDriver.Daemon.exe` and `OpenTabletDriver.UX.Wpf.exe`).\n- Create a folder named `Configurations` next to the executables.\n- Move the specified config files into the `Configurations` folder.\n\nWhen complete, the folder structure should look like this:\n```OTD folder\n\u251c\u2500\u2500\u2500Configurations\n\u2502   \u2514\u2500\u2500\u2500specified config.json\n\u251c\u2500\u2500\u2500OpenTabletDriver.Daemon.exe\n\u2514\u2500\u2500\u2500OpenTabletDriver.UX.Wpf.exe```"
+    },
+    {
+        "id": "dotnet",
+        "title": "The Correct .NET Version",
+        "content": "https://opentabletdriver.net/framework"
+    },
+    {
+        "id": "vmulti",
+        "title": "Enable kernel-mode input reporting",
+        "content": "- Install [VMulti Driver](<https://github.com/X9VoiD/vmulti-bin/releases/latest>) (NOT VMultiMode)\n- Install and follow instructions from [VMultiMode's wiki](<https://github.com/Kuuuube/VoiDPlugins/wiki/VMultiMode>)\n\nAfter that, you should be good to go!"
+    },
+    {
+        "id": "oem-driver",
+        "title": "Running OTD along side OEM drivers",
+        "content": "Having OEM drivers (Wacom, Huion, XP-Pen, etc.) installed while using OpenTabletDriver is unsupported as they will take precedence over OpenTabletDriver.\nAt best the settings you have in OpenTabletDriver will not apply, at worst you will experience double/teleporting cursor.\nWe recommend uninstalling any OEM drivers you have installed and only use OpenTabletDriver."
+    },
+    {
+        "id": "uac",
+        "title": "Enable User Account Control",
+        "content": "- Press the windows key and search for `User Account Control`\n- Put the slider on one of the top two options\n- Click `OK`\n- Restart your computer"
+    },
+    {
+        "id": "manual-plugin",
+        "title": "Manual Plugin Install",
+        "content": "- Download the plugin zip file from the [OpenTabletDriver Plugin Listing](https://opentabletdriver.net/Plugins).\n- Unzip the plugin and locate the folder containing the plugin's `.dll` files.\n- Open the OpenTabletDriver plugins folder.\n  Windows: `%localappdata%\\OpenTabletDriver\\Plugins`\n  Linux: `~/.config/OpenTabletDriver/Plugins`\n  MacOS: `~/Library/Application Support/OpenTabletDriver/Plugins`\n- Move the folder containing the dlls and other files to the OpenTabletDriver `Plugins` folder.\n  Do not move the dll files or other plugin contents directly into the plugins folder. Each plugin must be in its own folder inside the plugins folder.\n- Restart OpenTabletDriver.\n\nWhen complete, the folder structure should look similar to this:\n```\nPlugins\n\u2514\u2500\u2500\u2500Example Plugin\n    \u251c\u2500\u2500\u2500Example Plugin.dll\n    \u2514\u2500\u2500\u2500Example Plugin's other files\n```"
+    },
+    {
+        "id": "tablet-guides",
+        "title": "Tablet Guides",
+        "content": "- [Kuuube's Tablet Buying Guide](https://docs.google.com/spreadsheets/d/1DYVfiSpQqdpa4sWWYUALPmliOIuGyKog7B7LJJdmlhE)\n- [Kuuube's Wacom Tablet Mastersheet](https://docs.google.com/spreadsheets/d/125LNzGmidy1gagwYUt12tRhrNdrWFHhWon7kxWY7iWU)\n- [Kuuube's Wacom Tablet Pen Compatibility Mastersheet](https://docs.google.com/spreadsheets/d/1UAFPjGj0ThthPBvOSVVwOm08HW3qWtVoP1iFBwLMyPI)\n- [Kuuube's Wacom Pen Nib Guide](https://kuuube.s-ul.eu/mSDcCpuh)"
+    },
+    {
+        "id": "diag",
+        "title": "Exporting diagnostics",
+        "content": "- Start OpenTabletDriver (if it is not already running)\n- Go to `Help` -> `Export Diagnostics` in the top menu\n- Save the file, then upload here."
+    },
+    {
+        "id": "device-manager-2",
+        "title": "Uninstalling WinUSB with device manager",
+        "content": "- In the drop down container, find any of the following and right click them: <OEM> tablet (e.g. \u201cWacom Tablet\u201d; \u201cGaomon Tablet\u201d), the model number (e.g. \u201cCTL-472\u201d), or the name of the tablet (\u201cWacom Intuos S\u201d)\n- Click on update -> browse my computer for drivers -> let me pick from a list of available drivers -> usb input device, usb composite device, or hid compliant device -> next\n- Repeat the first two steps if any other matching devices are present\n- Replug your tablet and check if otd detects it"
+    },
+    {
+        "id": "faq-l",
+        "title": "Frequently Asked Questions (Linux)",
+        "content": "[**Linux FAQ**](https://opentabletdriver.net/Wiki/FAQ/Linux)\n- [Ghost Cursor](https://opentabletdriver.net/Wiki/FAQ/Linux#ghost-cursor)\n- [Failed to open device stream](https://opentabletdriver.net/Wiki/FAQ/Linux#fail-device-streams)\n- [Device currently in use](https://opentabletdriver.net/Wiki/FAQ/Linux#argumentoutofrangeexception)\n- [Failed to initialize virtual tablet/pointer (EACCESS & ENODEV)](https://opentabletdriver.net/Wiki/FAQ/Linux#fail-virtual-device)\n- [Poor performance with Nvidia](https://opentabletdriver.net/Wiki/FAQ/Linux#performance-nvidia)\n- [Stuck cursor in osu!lazer (Wayland)](https://opentabletdriver.net/Wiki/FAQ/Linux#osu-lazer-broken-input-wayland)\n- [CTL-x100 (Wacom Intuos S/M) not detected](https://opentabletdriver.net/Wiki/FAQ/Linux#CTL-x100-android-mode)\n- [X11/Wayland Session not detected](https://opentabletdriver.net/Wiki/FAQ/Linux#display-session-not-detected)"
+    },
+    {
+        "id": "apt-downgrade",
+        "title": "Downgrade .NET (apt distros)",
+        "content": "```sudo apt install aspnetcore-runtime-6.0=6.0.8-1 dotnet-apphost-pack-6.0=6.0.8-1 dotnet-host=6.0.8-1 dotnet-hostfxr-6.0=6.0.8-1 dotnet-runtime-6.0=6.0.8-1 dotnet-sdk-6.0=6.0.400-1 dotnet-targeting-pack-6.0=6.0.8-1```"
+    },
+    {
+        "id": "update-crashing",
+        "title": "If you are experiencing crashing with OpenTabletDriver",
+        "content": "- Make a new folder and move the OpenTabletDriver executables there\n- Make sure that there is __no__ `Configurations` folder if you are using any version higher than 0.5.3.3.\n- Delete or move `%localappdata%\\OpenTabletDriver\\settings.json`\n- Delete or move `%localappdata%\\OpenTabletDriver\\Plugins`"
+    },
+    {
+        "id": "fps",
+        "title": "Recommended FPS setup",
+        "content": "https://youtu.be/CF7UP9NbIDY"
+    },
+    {
+        "id": "usbpcap2",
+        "title": "USBPcap Part Two",
+        "content": "- Select the specified filter number\n- Enter a name such as `capture` then press enter\n- Do the following:\n\u3164\u3164Move the pen around on the tablet for 5 seconds\n\u3164\u3164Unplug the tablet from your computer\n\u3164\u3164Wait 2 seconds\n\u3164\u3164Plug in the tablet again\n\u3164\u3164Wait 2 seconds\n\u3164\u3164Move the pen around on the tablet for 5 seconds\n- Close the terminal\n- A new file has been generated with the name you gave in the usbpcap folder\n- Upload that file here"
+    },
+    {
+        "id": "support",
+        "title": "What About Support for xxx Tablet?",
+        "content": "\n[Click here for a full list of supported tablets and caveats.](https://opentabletdriver.net/Tablets)\n\nWe try to support as many tablets as we can get our hands on, but there may be some missing. Fear not! Support can be added relatively easily for (most) tablets. Toss a message in <#1149679256981479464> or a support channel to get yours added!"
+    },
+    {
+        "id": "pressure-w",
+        "title": "Enable pressure support for Windows",
+        "content": "- Install [VMulti Driver](https://github.com/X9VoiD/vmulti-bin/releases/latest) (NOT VMultiMode)\n- Install and follow instructions from [WindowsInk's wiki](https://github.com/Kuuuube/VoiDPlugins/wiki/WindowsInk)\n- Configure your application to use Windows Ink API. See [here](https://opentabletdriver.net/Wiki/FAQ/WindowsAppSpecific#art-programs) for app-specific configuration instructions.\n\nAfter that, you should be good to go!"
+    },
+    {
+        "id": "cleanup-dump-device-drivers",
+        "title": "Export Device Driver Info",
+        "content": "- Download [TabletDriverCleanup](https://github.com/OpenTabletDriver/TabletDriverCleanup/releases/latest)\n- Extract all contents of the zip file\n- Run `dump.bat`\n- Upload `dumps.zip` here"
+    },
+    {
+        "id": "admin-workaround",
+        "title": "Administrator account workaround",
+        "content": "- Create an account with no perms (if you don't have one)\n- Move OTD to that account\n- On the non-admin account, create a new .bat file, insert inside the following:\n```cd [path to OTD folder]\nstart OpenTabletDriver.UX.Wpf.exe```\n\n- Create a shortcut, in the path, paste the following: \n```\"C:\\Windows\\System32\\cmd.exe\" /k runas /user:[enter non-admin account name here] [path to previous batch file]```\n\n- Go into the property of the existing osu! shortcut (if you have one) and change the location to \n```\"C:\\Windows\\System32\\cmd.exe\" /k runas /user:[enter non-admin account name here] [path to osu.exe here]```\n\nRemember to replace all the bracketed arguments with their corresponding value. You may also need to use \"quotes\" for file paths."
+    },
+    {
+        "id": "support-channels",
+        "title": "Support Channels",
+        "content": "Support channels are dedicated to getting help for issues relating to OpenTabletDriver.\nUpon messaging, mention what tablet (manufacturer and model number) you're using and your operating system.    \n\n- <#615611007951306863>\n- <#723399565780189234>\n- <#723399607522033664>"
+    },
+    {
+        "id": "kde-sucks",
+        "title": "KDE Provides Broken Default Virtual Tablet Settings",
+        "content": "- Open `Drawing Tablet` in the KDE System Settings\n- Set `Map to screen` to `All Screens` and `Mapped Area` to `Stretch and Fill`.\n- If there is a dropdown with multiple devices you may need to set this on all devices. Including the OpenTabletDriver Virtual Device.\n- In OpenTabletDriver, right click the `Display` area -> `Set to display` -> Select the display you would like to map to. Then Apply/Save."
+    },
+    {
+        "id": "h420-420",
+        "title": "Huion H420/420 setup instructions for Windows",
+        "content": "- Download [Zadig](https://github.com/pbatard/libwdi/releases/download/b755/zadig-2.6.exe)\n- Start zadig\n- Options > show all devices\n- Click on H420 or 420 (interface 0)\n- Click on replace driver"
+    },
+    {
+        "id": "driver-cleanup",
+        "title": "Cleanup leftover drivers",
+        "content": "- Download [TabletDriverCleanup](https://github.com/OpenTabletDriver/TabletDriverCleanup/releases/latest)\n- Extract all contents of the zip file\n- Run `TabletDriverCleanup` as Administrator"
+    },
+    {
+        "id": "device-manager-3",
+        "title": "Uninstalling WinUSB with device manager",
+        "content": "- Open \"Device Manager\"\n- At the top click view > device by container\n- Look at the list of devices\n- Find your tablet\n- Open the dropdown menu (container) next to the tablet\n- In the drop down container, find any of the following and right click them: <OEM> tablet (e.g. \u201cWacom Tablet\u201d; \u201cGaomon Tablet\u201d), the model number (e.g. \u201cCTL-472\u201d), or the name of the tablet (\u201cWacom Intuos S\u201d)\n- Click on update -> browse my computer for drivers -> let me pick from a list of available drivers -> usb input device, usb composite device, or hid compliant device -> next\n- Repeat the first two steps if any other matching devices are present\n- Replug your tablet and check if otd detects it"
+    },
+    {
+        "id": "pnputil-dump",
+        "title": "Get PnPUtil Device and Driver Info",
+        "content": "Open a terminal as admin then run the following commands:```pnputil /enum-drivers > %USERPROFILE%/drivers.txt``````pnputil /enum-devices /connected /drivers > %USERPROFILE%/devices.txt``````explorer \"%USERPROFILE%\"```You should see a file explorer window pop up. Find the `drivers.txt` and `devices.txt` in that folder and upload them here."
+    },
+    {
+        "id": "specs-finding",
+        "title": "Get Tablet Specs",
+        "content": "- Open the debugger in OpenTabletDriver from the top menu. `Tablets` > `Tablet Debugger`.\n  You can also enable `Recording > Data Recording` to record the tablet data.\n- Find the highest position values possible for your tablet. This is typically in the bottom right corner.\n  If you are having trouble with this, try moving very slowly towards the end of the tablet's area.\n  You may also do each axis one at a time. For example, moving to the middle of the right side for X and the middle of the bottom for Y.\n- Find the highest pressure value possible. Press down on the pen until the pressure value stops increasing."
+    },
+    {
+        "id": "device-manager",
+        "title": "Uninstalling WinUSB with device manager",
+        "content": "- Open \"Device Manager\"\n- At the top click view > device by container\n- Look at the list of devices\n- Find your tablet\n- Open the dropdown menu (container) next to the tablet\n- Screenshot Device Manager"
+    },
+    {
+        "id": "read-the-snippet",
+        "title": "Read the TabletBot message",
+        "content": "TabletBot snippets are not automated; they are sent manually via commands to help give quick instructions.\nYou should read and follow them."
+    },
+    {
+        "id": "startup-w",
+        "title": "Start OTD minimized on boot of Windows",
+        "content": "- Right click OpenTabletDriver.UX.Wpf.exe -> Create shortcut\n- Right click shortcut -> Properties -> Run -> Minimized\n- Press Win + R -> Type shell:startup -> Press Enter\n- Move the shortcut to the folder that opened"
+    },
+    {
+        "id": "appdata",
+        "title": "Application Data Directory",
+        "content": "**Windows**: `%localappdata%\\OpenTabletDriver`\n**Linux**: `$XDG_CONFIG_HOME/OpenTabletDriver` or `~/.config/OpenTabletDriver`\n**MacOS**: `~/Library/Application Support/OpenTabletDriver`\n[Wiki Reference](https://opentabletdriver.net/Wiki/FAQ/General#appdata)"
+    },
+    {
+        "id": "install-winusb",
+        "title": "WinUSB setup instructions for Windows",
+        "content": "- Download [Zadig](https://github.com/pbatard/libwdi/releases/download/v1.5.1/zadig-2.9.exe)\n- Start zadig\n- Options > show all devices\n- Click on your tablet (for the specified interface)\n- Click on replace driver"
+    },
+    {
+        "id": "faq-w",
+        "title": "Frequently Asked Questions (Windows)",
+        "content": "[**Windows FAQ**](https://github.com/OpenTabletDriver/OpenTabletDriver/wiki/Windows-FAQ)\n- [DeviceIOException: Unable to open HID class device](https://github.com/OpenTabletDriver/OpenTabletDriver/wiki/Windows-FAQ#deviceioexception-unable-to-open-hid-class-device)\n- [My cursor works fine on the desktop, but not in osu!](https://github.com/OpenTabletDriver/OpenTabletDriver/wiki/Windows-FAQ#my-cursor-works-fine-on-the-desktop-but-not-in-osu)"
+    },
+    {
+        "id": "stack-trace",
+        "title": "How to find stack traces on Windows",
+        "content": "- Open Event Viewer (you can find it by pressing the windows key and searching `Event Viewer`)\n- Expand `Windows Logs` on the left menu\n- Select `Application`\n- Find an error with `.NET Runtime` in the `Source` column and check that the error is from OTD\n- Copy the contents of the box where it says \"Application: OpenTabletDriver...\"\n- Send what you have copied here"
+    }
+]
