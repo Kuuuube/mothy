@@ -3,6 +3,7 @@ pub mod management;
 pub mod meta;
 pub mod moths;
 pub mod utility;
+pub mod tabletbot;
 
 use std::collections::HashSet;
 
@@ -22,6 +23,7 @@ pub fn commands() -> Vec<crate::Command> {
         .chain(utility::commands())
         .chain(moths::commands())
         .chain(management::commands())
+        .chain(tabletbot::commands())
         .collect();
 
     if std::env::var("DEV_COMMANDS")
