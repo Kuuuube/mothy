@@ -104,6 +104,8 @@ This bot is created with [poise](https://github.com/serenity-rs/poise/) which is
 
 1. Run `fetch_moth_data.sh` to grab data for the moth species integrations.
 
+2. (Optional) To enable the github eval context menu command, add your github token to `GITHUB_TOKEN` in `.env`.
+
 ### Mothy
 
 1. Add your bot token to `MOTHY_TOKEN` in `.env`.

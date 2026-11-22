@@ -36,12 +36,20 @@ async fn main() {
         | serenity::GatewayIntents::MESSAGE_CONTENT
         | serenity::GatewayIntents::GUILD_MEMBERS;
 
-    let token = serenity::Token::from_env("MOTHY_TOKEN").expect("MOTHY_TOKEN is not set.");
+    let discord_token = serenity::Token::from_env("MOTHY_TOKEN").expect("MOTHY_TOKEN is not set.");
+    let github_token = std::env::var("GITHUB_TOKEN").expect("GITHUB_TOKEN is not set.");
 
-    let mut http = serenity::Http::new(token.clone());
+    let octocrab = if github_token.len() > 0 {
+        let octo_builder = octocrab::Octocrab::builder().personal_token(github_token);
+        octo_builder.build().inspect_err(|err| eprintln!("Failed to build github client: {err}")).ok()
+    } else {
+        None
+    };
+
+    let mut http = serenity::Http::new(discord_token.clone());
     http.default_allowed_mentions = Some(serenity::CreateAllowedMentions::new());
 
-    let client = serenity::ClientBuilder::new_with_http(token, Arc::new(http), intents)
+    let client = serenity::ClientBuilder::new_with_http(discord_token, Arc::new(http), intents)
         .framework(framework)
         .event_handler(mothy_events::Handler)
         .data(Arc::new(mothy_core::structs::Data {
@@ -53,7 +61,7 @@ async fn main() {
             config: mothy_core::structs::MothyConfig::new(),
             command_data: mothy_commands::init_data(),
             moth_data: moth_data::moth_data_init().unwrap_or_default(),
-            tabletbot_snippets: mothy_core::tabletbot_snippets::init().unwrap_or_default(),
+            tabletbot_data: mothy_core::tabletbot_data::init(octocrab).unwrap_or_default(),
         }))
         .await;
 

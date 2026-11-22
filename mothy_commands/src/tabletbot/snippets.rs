@@ -18,7 +18,7 @@ async fn autocomplete_snippet<'a>(
 ) -> CreateAutocompleteResponse<'a> {
     let snippet_list: Vec<_> = ctx
         .data()
-        .tabletbot_snippets
+        .tabletbot_data.tabletbot_snippets
         .iter()
         .map(|x| format_output(x))
         .filter(|name| name.to_lowercase().contains(&partial.to_lowercase()))
@@ -61,7 +61,7 @@ pub async fn snippet(
 fn get_snippet_lazy(ctx: &Context<'_>, id: &str) -> Option<Snippet> {
     let data = ctx.data();
 
-    data.tabletbot_snippets
+    data.tabletbot_data.tabletbot_snippets
         .iter()
         .find(|s| format_output(s).starts_with(id))
         .cloned()

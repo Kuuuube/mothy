@@ -16,7 +16,13 @@ pub struct Data {
     pub config: MothyConfig,
     pub command_data: CommandData,
     pub moth_data: MothData,
+    pub tabletbot_data: Tabletbot,
+}
+
+#[derive(Default)]
+pub struct Tabletbot {
     pub tabletbot_snippets: Vec<Snippet>,
+    pub octocrab: Option<octocrab::Octocrab>,
 }
 
 #[derive(Deserialize, Serialize, Clone)]

@@ -5,7 +5,7 @@ pub mod moth_data;
 pub mod regex_filters;
 pub mod score_data;
 pub mod structs;
-pub mod tabletbot_snippets;
+pub mod tabletbot_data;
 pub mod zstd;
 
 pub const POSITIVE_COLOR_HEX: u32 = 0x43b582;
