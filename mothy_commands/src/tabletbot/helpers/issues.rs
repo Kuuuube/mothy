@@ -1,5 +1,9 @@
 use std::{borrow::Cow, sync::OnceLock, time::Duration};
 
+use ::serenity::{
+    builder::CreateInteractionResponseMessage,
+    model::{Colour, application::ComponentInteraction},
+};
 use mothy_core::{error::Error, structs::Context};
 use octocrab::models::issues::Issue;
 use poise::serenity_prelude::{
@@ -7,7 +11,6 @@ use poise::serenity_prelude::{
     CreateInteractionResponse, Message, Permissions,
 };
 use regex::Regex;
-use ::serenity::{builder::CreateInteractionResponseMessage, model::{Colour, application::ComponentInteraction}};
 use to_arraystring::ToArrayString;
 
 use crate::tabletbot::helpers::issues_utils::Embeddable;
@@ -40,7 +43,9 @@ pub async fn message(ctx: &Context<'_>, message: &Message) -> Result<(), Error> 
     let Some(issues) = issues else { return Ok(()) };
 
     let first_issue = issues.first();
-    let embed = first_issue.map(|i| i.embed(true)).ok_or_else(|| Error::Custom("Github issues embed fail".into()))?;
+    let embed = first_issue
+        .map(|i| i.embed(true))
+        .ok_or_else(|| Error::Custom("Github issues embed fail".into()))?;
 
     let ctx_id = message.id.get().to_arraystring();
 
@@ -61,7 +66,13 @@ pub async fn message(ctx: &Context<'_>, message: &Message) -> Result<(), Error> 
             CreateButton::new(&*hide_body_id).label("hide body"),
         ])));
 
-    let msg_result = ctx.send(poise::CreateReply::default().embed(embed).components(vec![components])).await;
+    let msg_result = ctx
+        .send(
+            poise::CreateReply::default()
+                .embed(embed)
+                .components(vec![components]),
+        )
+        .await;
 
     let mut msg_deleted = false;
     let mut body_hid = false;
@@ -91,20 +102,22 @@ pub async fn message(ctx: &Context<'_>, message: &Message) -> Result<(), Error> 
         match Kind::from_id(&press.data.custom_id, &ctx_id) {
             Some(Kind::Delete) => {
                 let _ = press
-                    .create_response(&ctx.http(), CreateInteractionResponse::Acknowledge)
+                    .create_response(ctx.http(), CreateInteractionResponse::Acknowledge)
                     .await;
                 if let Ok(ref msg) = msg_result {
-                    let _ = msg.delete(ctx.clone()).await;
+                    let _ = msg.delete(*ctx).await;
                 }
                 msg_deleted = true;
             }
             Some(Kind::HideBody) => {
                 if !body_hid {
-                    let hid_body_embed = first_issue.map(|i| i.embed(false)).ok_or_else(|| Error::Custom("Github issues embed fail".into()))?;
+                    let hid_body_embed = first_issue
+                        .map(|i| i.embed(false))
+                        .ok_or_else(|| Error::Custom("Github issues embed fail".into()))?;
 
                     let _ = press
                         .create_response(
-                            &ctx.http(),
+                            ctx.http(),
                             serenity::CreateInteractionResponse::UpdateMessage(
                                 serenity::CreateInteractionResponseMessage::new()
                                     .embed(hid_body_embed)
@@ -122,17 +135,33 @@ pub async fn message(ctx: &Context<'_>, message: &Message) -> Result<(), Error> 
     // Triggers on timeout.
     if !msg_deleted && let Ok(msg) = msg_result {
         let _ = msg
-            .edit(ctx.clone(), poise::CreateReply::default().components(vec![]))
+            .edit(*ctx, poise::CreateReply::default().components(vec![]))
             .await;
     }
     Ok(())
 }
 
 const CUSTOM_REPOS: [RepositoryInfo; 4] = [
-    RepositoryInfo { prefix: "tabletbot", repo_name: "TabletBot", owner: "OpenTabletDriver" },
-    RepositoryInfo { prefix: "hidsharp", repo_name: "HIDSharpCore", owner: "OpenTabletDriver" },
-    RepositoryInfo { prefix: "plugin", repo_name: "Plugin-Repository", owner: "OpenTabletDriver" },
-    RepositoryInfo { prefix: "web", repo_name: "opentabletdriver.github.io", owner: "OpenTabletDriver" },
+    RepositoryInfo {
+        prefix: "tabletbot",
+        repo_name: "TabletBot",
+        owner: "OpenTabletDriver",
+    },
+    RepositoryInfo {
+        prefix: "hidsharp",
+        repo_name: "HIDSharpCore",
+        owner: "OpenTabletDriver",
+    },
+    RepositoryInfo {
+        prefix: "plugin",
+        repo_name: "Plugin-Repository",
+        owner: "OpenTabletDriver",
+    },
+    RepositoryInfo {
+        prefix: "web",
+        repo_name: "opentabletdriver.github.io",
+        owner: "OpenTabletDriver",
+    },
 ];
 
 struct RepositoryInfo<'a> {
@@ -161,13 +190,19 @@ async fn issues(message: &Message) -> Option<Vec<Issue>> {
             .expect("Failed to get github rate limit");
 
         if let Some(repo) = capture.get(1) {
-            let repository = CUSTOM_REPOS.iter().find(|x| x.prefix == &repo.as_str().to_lowercase());
+            let repository = CUSTOM_REPOS
+                .iter()
+                .find(|x| x.prefix == repo.as_str().to_lowercase());
             // if there is not a repository that matches the input, ignore.
             let Some(repository) = repository else {
                 continue;
             };
 
-            if let Ok(issue) = client.issues(repository.owner, repository.repo_name).get(issue_num).await {
+            if let Ok(issue) = client
+                .issues(repository.owner, repository.repo_name)
+                .get(issue_num)
+                .await
+            {
                 collection.push(issue);
                 continue;
             }
@@ -203,5 +238,5 @@ pub async fn interaction_err(ctx: &Context<'_>, press: &ComponentInteraction, co
             )
             .ephemeral(true),
     );
-    let _ = press.create_response(&ctx.http(), builder).await;
+    let _ = press.create_response(ctx.http(), builder).await;
 }

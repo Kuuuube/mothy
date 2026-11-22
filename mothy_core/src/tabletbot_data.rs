@@ -3,7 +3,10 @@ use octocrab::Octocrab;
 use crate::structs::{Snippet, Tabletbot};
 
 pub fn init(octocrab: Option<Octocrab>) -> Result<Tabletbot, Box<dyn std::error::Error>> {
-    Ok(Tabletbot { tabletbot_snippets: snippets()?, octocrab })
+    Ok(Tabletbot {
+        tabletbot_snippets: snippets()?,
+        octocrab,
+    })
 }
 
 pub fn snippets() -> Result<Vec<Snippet>, Box<dyn std::error::Error>> {

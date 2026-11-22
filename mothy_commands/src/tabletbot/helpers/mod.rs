@@ -1,4 +1,4 @@
-pub mod formatting;
 pub mod code;
-pub mod issues_utils;
+pub mod formatting;
 pub mod issues;
+pub mod issues_utils;

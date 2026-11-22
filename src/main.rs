@@ -39,11 +39,14 @@ async fn main() {
     let discord_token = serenity::Token::from_env("MOTHY_TOKEN").expect("MOTHY_TOKEN is not set.");
     let github_token = std::env::var("GITHUB_TOKEN").expect("GITHUB_TOKEN is not set.");
 
-    let octocrab = if github_token.len() > 0 {
-        let octo_builder = octocrab::Octocrab::builder().personal_token(github_token);
-        octo_builder.build().inspect_err(|err| eprintln!("Failed to build github client: {err}")).ok()
-    } else {
+    let octocrab = if github_token.is_empty() {
         None
+    } else {
+        let octo_builder = octocrab::Octocrab::builder().personal_token(github_token);
+        octo_builder
+            .build()
+            .inspect_err(|err| eprintln!("Failed to build github client: {err}"))
+            .ok()
     };
 
     let mut http = serenity::Http::new(discord_token.clone());

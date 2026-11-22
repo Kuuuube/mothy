@@ -19,12 +19,20 @@ pub async fn message(ctx: &Context<'_>, message: &Message) -> Result<(), Error> 
     let file_ref = file_refs.iter().find(|x| x.end.is_some());
     match file_ref {
         Some(some) => {
-            let embed = FileReference::create_embed(some).await.ok_or_else(|| Custom("FileReference found nothing".into()))?;
+            let embed = FileReference::create_embed(some)
+                .await
+                .ok_or_else(|| Custom("FileReference found nothing".into()))?;
             let _ = ctx.send(poise::CreateReply::default().embed(embed)).await;
-        },
+        }
         None => {
-            let _ = ctx.send(poise::CreateReply::default().content("Failed to eval message for code").ephemeral(true)).await;
-        },
+            let _ = ctx
+                .send(
+                    poise::CreateReply::default()
+                        .content("Failed to eval message for code")
+                        .ephemeral(true),
+                )
+                .await;
+        }
     }
 
     Ok(())

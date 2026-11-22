@@ -87,9 +87,7 @@ impl Embeddable for PullRequest {
         description.shrink_to(4096);
 
         let default = CreateEmbed::default();
-        let mut embed = default
-            .title(self.get_title())
-            .colour(self.get_colour());
+        let mut embed = default.title(self.get_title()).colour(self.get_colour());
 
         if include_description {
             embed = embed.description(self.get_content());

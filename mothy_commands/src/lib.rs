@@ -2,8 +2,8 @@ pub mod fun;
 pub mod management;
 pub mod meta;
 pub mod moths;
-pub mod utility;
 pub mod tabletbot;
+pub mod utility;
 
 use std::collections::HashSet;
 

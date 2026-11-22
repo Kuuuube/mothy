@@ -1,7 +1,7 @@
-pub mod snippets;
-pub mod udev;
 pub mod github_eval;
 mod helpers;
+pub mod snippets;
+pub mod udev;
 
 #[must_use]
 pub fn commands() -> Vec<crate::Command> {
