@@ -92,7 +92,7 @@
     {
         "id": "pressure-w",
         "title": "Enable pressure support for Windows",
-        "content": "- Install [VMulti Driver](https://github.com/X9VoiD/vmulti-bin/releases/latest) (NOT VMultiMode)\n- Install and follow instructions from [WindowsInk's wiki](https://github.com/Kuuuube/VoiDPlugins/wiki/WindowsInk)\n- Configure your application to use Windows Ink API. See [here](https://opentabletdriver.net/Wiki/FAQ/WindowsAppSpecific#art-programs) for app-specific configuration instructions.\n\nAfter that, you should be good to go!"
+        "content": "Full Windows Ink support:\n- Install [VMulti Driver](https://github.com/X9VoiD/vmulti-bin/releases/latest) (NOT VMultiMode)\n- Install and follow instructions from [WindowsInk's wiki](https://github.com/Kuuuube/VoiDPlugins/wiki/WindowsInk)\n- Configure your application to use Windows Ink API. See [here](https://opentabletdriver.net/Wiki/FAQ/WindowsAppSpecific#art-programs) for app-specific configuration instructions.\nBasic Windows Ink support:\n- Install and follow instructions from [WindowsPenPointer's wiki](https://github.com/Kuuuube/VoiDPlugins/wiki/WindowsPenPointer)\n\nThen configure your application to use Windows Ink API. See [here](https://opentabletdriver.net/Wiki/FAQ/WindowsAppSpecific#art-programs) for app-specific configuration instructions. After that, you should be good to go!"
     },
     {
         "id": "cleanup-dump-device-drivers",
