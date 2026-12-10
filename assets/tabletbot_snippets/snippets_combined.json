@@ -1,10 +1,5 @@
 [
     {
-        "id": "winusb",
-        "title": "Supported Huion/Gaomon tablet is not detected",
-        "content": "Follow instructions from [WinUSBCleanup](https://github.com/X9VoiD/WinUSBCleanup/releases/tag/v1.0)"
-    },
-    {
         "id": "lconfigurations",
         "title": "Configuration override on Linux",
         "content": "- Open `~/.local/share/OpenTabletDriver/Configurations/`.\n  Create it if it does not exist.\n- Move the specified config files into the `Configurations` folder."
