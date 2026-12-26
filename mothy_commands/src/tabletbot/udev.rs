@@ -96,11 +96,11 @@ fn gen_udev(id_vendor: u64, id_product: u64, libinput_override: bool) -> String 
 }
 
 fn udev_reply<'a>(udev: String) -> CreateReply<'a> {
-    let attachment = CreateAttachment::bytes(udev, "70-opentabletdriver.rules");
+    let attachment = CreateAttachment::bytes(udev, "99-opentabletdriver.rules");
     let embed = CreateEmbed::new()
         .title("Generated udev rules")
         .description(
-            "Move this file to `/etc/udev/rules.d/70-opentabletdriver.rules` then run the \
+            "Move this file to `/etc/udev/rules.d/99-opentabletdriver.rules` then run the \
              following commands: \n```sudo udevadm control --reload-rules && sudo udevadm \
              trigger\n```",
         )
